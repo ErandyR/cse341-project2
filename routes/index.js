@@ -4,7 +4,7 @@ router.use("/swagger", require("./swagger"));
 
 router.get("/", (req, res) => {
     // #swagger tags = ['Hello World']
-    res.send("FitTrack API is running! Use /swagger/api-docs to view the API documentation.");
+    res.send("FitTrack API is running!");
 });
 
 router.use("/workouts", require("./workouts"));

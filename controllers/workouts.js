@@ -47,6 +47,10 @@ const createWorkout = (req, res) => {
         notes: req.body.notes,
         exercises: req.body.exercises
     };
+    const errors = require('../validators/workoutValidator.js').validateWorkout(newWorkout);
+    if (errors.length > 0) {
+        return res.status(400).json({ errors });
+    }
     const response = mongodb.getDb().db().collection("workouts").insertOne(newWorkout);
     if (response.acknowledged) {
         res.status(201).json(response);
@@ -67,6 +71,10 @@ const updateWorkout = (req, res) => {
         notes: req.body.notes,
         exercises: req.body.exercises
     };
+    const errors = require('../validators/workoutValidator.js').validateWorkout(updatedWorkout);
+    if (errors.length > 0) {
+        return res.status(400).json({ errors });
+    }
     const response = mongodb.getDb().db().collection("workouts").replaceOne({ _id: new ObjectId(workoutId) }, updatedWorkout);
     if (response.modifiedCount > 0) {
         res.status(204).send();
