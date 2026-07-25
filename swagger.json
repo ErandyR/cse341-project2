@@ -5,10 +5,9 @@
     "description": "A simple API to manage workouts",
     "version": "1.0.0"
   },
-  "host": "localhost:3000",
+  "host": "cse341-project2-plgb.onrender.com/",
   "basePath": "/",
   "schemes": [
-    "http",
     "https"
   ],
   "paths": {
