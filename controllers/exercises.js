@@ -2,8 +2,8 @@ const mongodb = require("../db/database.js");
 const OjectId = require("mongodb").ObjectId;
 const { validateExercise } = require("../validators/exercisesValidator.js");
 
-const getAllExercises = (req, res) => {
-    mongodb
+const getAllExercises = async (req, res) => {
+    const result = await mongodb
         .getDb()
         .db()
         .collection("exercises")
@@ -18,9 +18,9 @@ const getAllExercises = (req, res) => {
         });
 };
 
-const getExerciseById = (req, res) => {
+const getExerciseById = async (req, res) => {
     const exerciseId = req.params.id;
-    mongodb
+    const result = await mongodb
         .getDb()
         .db()
         .collection("exercises")
@@ -38,7 +38,7 @@ const getExerciseById = (req, res) => {
         });
 };
 
-const createExercise = (req, res) => {
+const createExercise = async (req, res) => {
     const newExercise = {
         name: req.body.name,
         category: req.body.category,
@@ -54,7 +54,7 @@ const createExercise = (req, res) => {
     if (errors.length > 0) {
         return res.status(400).json({ message: "Validation failed", errors });
     }
-    const response = mongodb.getDb().db().collection("exercises").insertOne(newExercise);
+    const response = await mongodb.getDb().db().collection("exercises").insertOne(newExercise);
     if (response.acknowledged) {
         res.status(201).json(response);
     } else {
@@ -62,7 +62,7 @@ const createExercise = (req, res) => {
     }
 };
 
-const updateExercise = (req, res) => {
+const updateExercise = async (req, res) => {
     const exerciseId = req.params.id;
     const updatedExercise = {
         name: req.body.name,
@@ -79,7 +79,7 @@ const updateExercise = (req, res) => {
     if (errors.length > 0) {
         return res.status(400).json({ message: "Validation failed", errors });
     }
-    const response = mongodb.getDb().db().collection("exercises").replaceOne({ _id: new ObjectId(exerciseId) }, updatedExercise);
+    const response = await mongodb.getDb().db().collection("exercises").replaceOne({ _id: new ObjectId(exerciseId) }, updatedExercise);
     if (response.modifiedCount > 0) {
         res.status(204).send();
     } else {
@@ -87,9 +87,9 @@ const updateExercise = (req, res) => {
     }
 };
 
-const deleteExercise = (req, res) => {
+const deleteExercise = async (req, res) => {
     const exerciseId = req.params.id;
-    const response = mongodb.getDb().db().collection("exercises").deleteOne({ _id: new ObjectId(exerciseId) });
+    const response = await mongodb.getDb().db().collection("exercises").deleteOne({ _id: new ObjectId(exerciseId) });
     if (response.deletedCount > 0) {
         res.status(204).send();
     } else {
