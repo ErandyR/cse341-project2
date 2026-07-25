@@ -8,5 +8,6 @@ router.get("/", (req, res) => {
 });
 
 router.use("/workouts", require("./workouts"));
+router.use("/exercises", require("./exercises"));
 
 module.exports = router;

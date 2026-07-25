@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const mongodb = require('./db/database.js');
-const workoutRoutes = require('./routes/workouts.js');
 
 const app = express();
 app.use(bodyParser.json());
@@ -20,7 +19,6 @@ app.get('/', (req, res) => {
 });
 
 app.use('/', require('./routes'));
-app.use('/api/workouts', workoutRoutes);
 
 
 mongodb.initDb((err) => {

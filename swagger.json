@@ -5,9 +5,10 @@
     "description": "A simple API to manage workouts",
     "version": "1.0.0"
   },
-  "host": "https://cse341-project2-plgb.onrender.com/",
+  "host": "localhost:3000",
   "basePath": "/",
   "schemes": [
+    "http",
     "https"
   ],
   "paths": {
@@ -17,16 +18,6 @@
         "responses": {
           "200": {
             "description": "OK"
-          }
-        }
-      }
-    },
-    "/swagger/api-docs": {
-      "get": {
-        "description": "",
-        "responses": {
-          "default": {
-            "description": ""
           }
         }
       }
@@ -191,7 +182,7 @@
         }
       }
     },
-    "/api/workouts/": {
+    "/exercises/": {
       "get": {
         "description": "",
         "responses": {
@@ -215,25 +206,28 @@
                 "name": {
                   "example": "any"
                 },
-                "type": {
+                "category": {
                   "example": "any"
                 },
-                "date": {
+                "muscleGroup": {
                   "example": "any"
                 },
-                "duration": {
-                  "example": "any"
-                },
-                "caloriesBurned": {
+                "equipment": {
                   "example": "any"
                 },
                 "difficulty": {
                   "example": "any"
                 },
-                "notes": {
+                "description": {
                   "example": "any"
                 },
-                "exercises": {
+                "instructions": {
+                  "example": "any"
+                },
+                "sets": {
+                  "example": "any"
+                },
+                "repetitions": {
                   "example": "any"
                 }
               }
@@ -253,7 +247,7 @@
         }
       }
     },
-    "/api/workouts/{id}": {
+    "/exercises/{id}": {
       "get": {
         "description": "",
         "parameters": [
@@ -294,25 +288,28 @@
                 "name": {
                   "example": "any"
                 },
-                "type": {
+                "category": {
                   "example": "any"
                 },
-                "date": {
+                "muscleGroup": {
                   "example": "any"
                 },
-                "duration": {
-                  "example": "any"
-                },
-                "caloriesBurned": {
+                "equipment": {
                   "example": "any"
                 },
                 "difficulty": {
                   "example": "any"
                 },
-                "notes": {
+                "description": {
                   "example": "any"
                 },
-                "exercises": {
+                "instructions": {
+                  "example": "any"
+                },
+                "sets": {
+                  "example": "any"
+                },
+                "repetitions": {
                   "example": "any"
                 }
               }
