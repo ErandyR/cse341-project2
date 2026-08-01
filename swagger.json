@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "FitTrack API",
-    "description": "A simple API to manage workouts",
+    "description": "A RESTful API for managing workouts and exercises",
     "version": "1.0.0"
   },
   "host": "cse341-project2-plgb.onrender.com",
@@ -98,6 +98,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Bad Request"
+          },
           "404": {
             "description": "Not Found"
           },
@@ -156,6 +159,9 @@
           "400": {
             "description": "Bad Request"
           },
+          "404": {
+            "description": "Not Found"
+          },
           "500": {
             "description": "Internal Server Error"
           }
@@ -174,6 +180,12 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
           },
           "500": {
             "description": "Internal Server Error"
@@ -261,6 +273,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Bad Request"
+          },
           "404": {
             "description": "Not Found"
           },
@@ -322,6 +337,9 @@
           "400": {
             "description": "Bad Request"
           },
+          "404": {
+            "description": "Not Found"
+          },
           "500": {
             "description": "Internal Server Error"
           }
@@ -341,9 +359,110 @@
           "204": {
             "description": "No Content"
           },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
           "500": {
             "description": "Internal Server Error"
           }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Workout": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Morning Strength Workout"
+        },
+        "type": {
+          "type": "string",
+          "example": "Strength"
+        },
+        "date": {
+          "type": "string",
+          "example": "2026-07-25"
+        },
+        "duration": {
+          "type": "number",
+          "example": 60
+        },
+        "caloriesBurned": {
+          "type": "number",
+          "example": 450
+        },
+        "difficulty": {
+          "type": "string",
+          "example": "Intermediate"
+        },
+        "notes": {
+          "type": "string",
+          "example": "Focused on upper body strength"
+        },
+        "exercises": {
+          "type": "array",
+          "example": [
+            "Push-ups",
+            "Bench Press",
+            "Shoulder Press"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Exercise": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Bench Press"
+        },
+        "category": {
+          "type": "string",
+          "example": "Strength"
+        },
+        "muscleGroup": {
+          "type": "string",
+          "example": "Chest"
+        },
+        "equipment": {
+          "type": "string",
+          "example": "Barbell"
+        },
+        "difficulty": {
+          "type": "string",
+          "example": "Intermediate"
+        },
+        "description": {
+          "type": "string",
+          "example": "A compound exercise that targets the chest muscles."
+        },
+        "instructions": {
+          "type": "array",
+          "example": [
+            "Lie on the bench.",
+            "Grip the bar slightly wider than shoulder width.",
+            "Lower the bar to your chest.",
+            "Push the bar back to the starting position."
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "sets": {
+          "type": "number",
+          "example": 3
+        },
+        "repetitions": {
+          "type": "number",
+          "example": 10
         }
       }
     }

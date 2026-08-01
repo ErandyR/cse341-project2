@@ -1,9 +1,15 @@
+require('dotenv').config();
+
 const express = require('express');
 const bodyParser = require('body-parser');
+const session = require("express-session");
+const passport = require("./config/passport");
 const mongodb = require('./db/database.js');
 
 const app = express();
+
 app.use(bodyParser.json());
+
 app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
@@ -13,6 +19,24 @@ app.use((req, res, next) => {
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET,
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            secure: false,
+            httpOnly: true,
+            maxAge: 24 * 60 * 60 * 1000
+        }
+    })
+);
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+
 
 app.get('/', (req, res) => {
     res.send('Welcome to the FitTrack API!');

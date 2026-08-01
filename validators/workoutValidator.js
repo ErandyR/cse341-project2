@@ -11,6 +11,8 @@ const validateWorkout = (workout) => {
 
     if (!workout.date) {
         errors.push('Date is required');
+    } else if (isNaN(Date.parse(workout.date))) {
+        errors.push('Date must be a valid date');
     }
 
     if (
